@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="Saf’rane — cosmétiques bio inspirés par la nature. Découvrez nos soins pour le corps, savons et masques.">
+  <title>Saf’rane — Cosmétiques bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.29/bundle/libphonenumber-js.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span>✦</span> Des soins naturels, tout en douceur <span>✦</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Saf’rane, accueil"><img src="logo-safrane.png" alt="Saf’rane — Cosmétiques Bio"></a>
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Ouvrir le menu" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <a href="#boutique">La boutique</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#engagements">Nos engagements</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button account-button" id="accountButton" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Mon compte</span></button>
+      <button class="icon-button cart-button" id="cartButton" aria-label="Ouvrir mon panier"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="histoire">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LE RITUEL NATUREL</p>
+        <h1>La beauté<br>à l’état <em>naturel.</em></h1>
+        <p class="hero-description">Des soins inspirés par les richesses de la nature, pensés pour révéler l’éclat de votre peau.</p>
+        <a class="button button-dark" href="#boutique">Découvrir la collection <span>↗</span></a>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Des ingrédients choisis avec soin<br><strong>Le meilleur de la nature, simplement.</strong></span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Rituel de soins naturels aux tons chauds">
+        <div class="sun-disc"></div>
+        <div class="hero-image"></div>
+        <div class="hero-sticker"><span>BEAUTÉ</span><b>naturelle</b><span>AU QUOTIDIEN</span></div>
+        <div class="hero-caption">Un moment<br>rien qu’à vous.</div>
+      </div>
+      <div class="hero-seal"><span>SAF’RANE</span><i>✳</i><span>SOINS BIO</span></div>
+    </section>
+
+    <section class="promise-strip" id="engagements">
+      <div><span class="promise-icon">✿</span><span><b>Inspiré par la nature</b><small>Des soins aux ingrédients sélectionnés</small></span></div>
+      <div><span class="promise-icon">♡</span><span><b>Tout en douceur</b><small>Un rituel pensé pour votre peau</small></span></div>
+      <div><span class="promise-icon">✦</span><span><b>Fait avec attention</b><small>De notre atelier jusqu’à vous</small></span></div>
+    </section>
+
+    <section class="shop-section" id="boutique">
+      <div class="section-heading">
+        <div><p class="eyebrow">LE SOIN JUSTE, TOUT SIMPLEMENT</p><h2>Nos essentiels <em>naturels</em></h2></div>
+        <p>De petits gestes, de grands moments<br>de bien-être.</p>
+      </div>
+      <div class="shop-tools">
+        <div class="category-tabs" id="categoryTabs" aria-label="Catégories de produits"></div>
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Rechercher un soin…" aria-label="Rechercher un produit"></label>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>Aucun produit dans cette catégorie pour le moment.</div>
+    </section>
+
+    <section class="story-banner">
+      <div class="story-photo" role="img" aria-label="Ingrédients naturels et feuilles"></div>
+      <div class="story-copy"><p class="eyebrow">PRENDRE SOIN, AUTREMENT</p><h2>La nature a tant<br>à nous <em>offrir.</em></h2><p>Chez Saf’rane, nous croyons aux gestes simples et aux ingrédients généreux. Découvrez une routine beauté qui fait du bien à votre peau et à vos sens.</p><a href="#boutique" class="text-link">Trouver mon rituel <span>→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#"><img src="logo-safrane.png" alt="Saf’rane"></a>
+    <p>La beauté à l’état naturel.</p>
+    <div class="footer-contact"><span>Une question ? Parlons-en.</span><a href="tel:+22368006666">+223 68 00 66 66</a></div>
+    <small>© <span id="year"></span> Saf’rane Cosmétiques Bio · Tous droits réservés</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal" id="cartDialog">
+    <div class="modal-head"><div><p class="eyebrow">VOTRE SÉLECTION</p><h2>Mon panier</h2></div><button class="close-button" data-close="cartDialog" aria-label="Fermer">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary"><span>Sous-total</span><strong id="cartTotal">0 FCFA</strong></div>
+    <button class="button button-dark button-full" id="checkoutButton">Passer ma commande <span>→</span></button>
+    <p class="modal-footnote">La livraison sera confirmée avec vous par téléphone.</p>
+  </dialog>
+
+  <dialog class="modal checkout-modal" id="checkoutDialog">
+    <div class="modal-head"><div><p class="eyebrow">PLUS QU’UNE ÉTAPE</p><h2>Vos coordonnées</h2></div><button class="close-button" data-close="checkoutDialog" aria-label="Fermer">×</button></div>
+    <form id="checkoutForm" class="form-stack">
+      <label>Votre nom complet<input name="name" autocomplete="name" required placeholder="Ex. Aïssata Traoré"></label>
+      <label>Votre numéro de téléphone<span class="phone-field"><select name="countryCode" autocomplete="off" class="country-select" aria-label="Indicatif du pays"></select><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="Ex. 68 00 66 66"></span><small class="field-hint">Choisissez votre pays puis saisissez votre numéro sans l’indicatif.</small></label>
+      <label>Email <span class="optional">(facultatif)</span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+      <label>Adresse de livraison<textarea name="address" rows="2" placeholder="Quartier, rue, repère…"></textarea></label>
+      <div class="checkout-total"><span>Total de la commande</span><strong id="checkoutTotal">0 FCFA</strong></div>
+      <button class="button button-dark button-full" type="submit">Confirmer ma commande <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal auth-modal" id="authDialog">
+    <div class="modal-head"><div><p class="eyebrow">BIENVENUE CHEZ SAF’RANE</p><h2 id="authTitle">Mon compte</h2></div><button class="close-button" data-close="authDialog" aria-label="Fermer">×</button></div>
+    <form id="authForm" class="form-stack">
+      <label id="authCountryLabel">Indicatif du pays<select name="authCountryCode" class="country-select" aria-label="Indicatif du pays pour la connexion"></select></label>
+      <label id="loginIdLabel">Téléphone ou email<input name="identity" required autocomplete="username" placeholder="Votre téléphone ou email"></label>
+      <div class="auth-profile-fields" id="authProfileFields" hidden>
+        <label>Prénom<input name="firstName" autocomplete="given-name" placeholder="Votre prénom"></label>
+        <label>Nom<input name="lastName" autocomplete="family-name" placeholder="Votre nom"></label>
+        <label>Sexe <span class="optional">(facultatif)</span><select name="gender"><option value="">Préfère ne pas préciser</option><option value="Femme">Femme</option><option value="Homme">Homme</option><option value="Autre">Autre</option></select></label>
+      </div>
+      <label>Mot de passe<input name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe"><small class="field-hint" id="passwordHint" hidden>8 caractères minimum.</small></label>
+      <button class="button button-dark button-full" type="submit" id="authSubmit">Se connecter <span>→</span></button>
+      <p class="auth-hint" id="authHint">Pas encore de compte ? <button type="button" class="inline-link" id="registerToggle">Créer mon compte</button></p>
+    </form>
+  </dialog>
+
+  <dialog class="modal success-modal" id="successDialog">
+    <button class="close-button success-close" data-close="successDialog" aria-label="Fermer">×</button>
+    <div class="success-mark">✓</div><p class="eyebrow">COMMANDE ENREGISTRÉE</p><h2>Merci pour votre confiance !</h2>
+    <p>Votre commande <strong id="successOrderId"></strong> est prête. Envoyez-la à Saf’rane sur WhatsApp pour que nous puissions la recevoir et confirmer la livraison au <strong id="successPhone"></strong>.</p>
+    <a class="button button-dark" id="whatsappOrderLink" href="https://wa.me/22368006666" target="_blank" rel="noopener noreferrer">Envoyer à Saf’rane sur WhatsApp <span>↗</span></a>
+    <a class="text-link" href="tel:+22368006666">Appeler Saf’rane <span>→</span></a>
+  </dialog>
+</body>
+</html>

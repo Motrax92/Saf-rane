@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.29/bundle/libphonenumber-js.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -24,7 +25,7 @@
       <a href="#engagements">Nos engagements</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-button account-button" id="accountButton" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Mon compte</span></button>
+      <button class="icon-button account-button" id="accountButton" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span id="accountButtonLabel">Mon compte</span></button>
       <button class="icon-button cart-button" id="cartButton" aria-label="Ouvrir mon panier"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b id="cartCount">0</b></button>
     </div>
   </header>
@@ -63,6 +64,7 @@
         <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Rechercher un soin…" aria-label="Rechercher un produit"></label>
       </div>
       <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="productLoadError" role="alert" hidden>Impossible de charger les produits pour le moment.</div>
       <div class="empty-state" id="emptyState" hidden>Aucun produit dans cette catégorie pour le moment.</div>
     </section>
 
@@ -75,7 +77,8 @@
   <footer class="site-footer">
     <a class="footer-brand" href="#"><img src="logo-safrane.png" alt="Saf’rane"></a>
     <p>La beauté à l’état naturel.</p>
-    <div class="footer-contact"><span>Une question ? Parlons-en.</span><a href="tel:+22368006666">+223 68 00 66 66</a></div>
+    <div class="footer-contact"><span>Une question ? Parlons-en.</span><a href="tel:+22368006666">+223 68 00 66 66</a><a href="mailto:safrane.cosmetic@gmail.com">safrane.cosmetic@gmail.com</a></div>
+    <button class="footer-admin-link" id="adminButton" type="button">Espace administration</button>
     <small>© <span id="year"></span> Saf’rane Cosmétiques Bio · Tous droits réservés</small>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -100,8 +103,59 @@
     </form>
   </dialog>
 
+  <dialog class="modal admin-modal" id="adminDialog">
+    <div class="modal-head"><div><p class="eyebrow">ESPACE SÉCURISÉ</p><h2>Administration</h2></div><button class="close-button" data-close="adminDialog" aria-label="Fermer">×</button></div>
+    <form id="adminLoginForm" class="form-stack">
+      <p class="admin-message" id="adminLoginMessage">Connectez-vous avec votre compte administrateur Saf’rane.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required placeholder="admin@exemple.com"></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-dark button-full" type="submit">Se connecter <span>→</span></button>
+    </form>
+    <section id="adminDashboard" hidden>
+      <div class="admin-toolbar">
+        <p id="adminSignedInAs"></p>
+        <button class="inline-link" id="adminSignOut" type="button">Se déconnecter</button>
+      </div>
+      <nav class="admin-tabs" aria-label="Sections d’administration">
+        <button type="button" class="admin-tab active" data-admin-tab="products">Produits & stocks</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">Commandes</button>
+      </nav>
+      <p class="admin-message" id="adminStatus" role="status" hidden></p>
+      <section id="adminProductsPanel">
+        <form id="adminProductForm" class="admin-product-form">
+          <input name="id" type="hidden">
+          <h3 id="adminProductFormTitle">Ajouter un produit</h3>
+          <label>Nom<input name="name" required maxlength="120"></label>
+          <label>Catégorie<input name="category" required maxlength="80"></label>
+          <label>Prix (FCFA)<input name="price" type="number" min="0" step="1" required></label>
+          <label>Description<input name="description" maxlength="240"></label>
+          <label>Image (URL)<input name="image" type="url" required></label>
+          <label>Étiquette<input name="tag" maxlength="80"></label>
+          <label class="admin-stock-label">Stock
+            <span class="admin-stock-input"><input name="stock" type="number" min="0" step="1" value="0" required><span>unités</span></span>
+          </label>
+          <label class="admin-stock-untracked"><input name="stockUntracked" type="checkbox"> Stock non suivi</label>
+          <div class="admin-form-actions"><button class="button button-dark" type="submit">Enregistrer le produit</button><button class="text-link" id="adminProductCancel" type="button" hidden>Annuler</button></div>
+        </form>
+        <div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody id="adminProductsList"></tbody>
+        </table></div>
+      </section>
+      <section id="adminOrdersPanel" hidden>
+        <div class="admin-orders-toolbar"><p>Les 100 commandes les plus récentes</p><button class="inline-link" id="adminOrdersRefresh" type="button">Actualiser</button></div>
+        <div class="admin-orders-list" id="adminOrdersList"></div>
+      </section>
+    </section>
+  </dialog>
+
   <dialog class="modal auth-modal" id="authDialog">
     <div class="modal-head"><div><p class="eyebrow">BIENVENUE CHEZ SAF’RANE</p><h2 id="authTitle">Mon compte</h2></div><button class="close-button" data-close="authDialog" aria-label="Fermer">×</button></div>
+    <section class="customer-dashboard" id="customerDashboard" hidden>
+      <div class="customer-greeting"><p>Bonjour, <strong id="customerName"></strong></p><button class="inline-link" id="customerSignOut" type="button">Se déconnecter</button></div>
+      <div class="customer-orders-head"><h3>Mes commandes</h3><button class="inline-link" id="customerOrdersRefresh" type="button">Actualiser</button></div>
+      <div class="customer-orders-list" id="customerOrdersList" role="status" aria-live="polite"></div>
+    </section>
     <form id="authForm" class="form-stack">
       <label id="authCountryLabel">Indicatif du pays<select name="authCountryCode" class="country-select" aria-label="Indicatif du pays pour la connexion"></select></label>
       <label id="loginIdLabel">Téléphone ou email<input name="identity" required autocomplete="username" placeholder="Votre téléphone ou email"></label>
@@ -119,9 +173,12 @@
   <dialog class="modal success-modal" id="successDialog">
     <button class="close-button success-close" data-close="successDialog" aria-label="Fermer">×</button>
     <div class="success-mark">✓</div><p class="eyebrow">COMMANDE ENREGISTRÉE</p><h2>Merci pour votre confiance !</h2>
-    <p>Votre commande <strong id="successOrderId"></strong> est prête. Envoyez-la à Saf’rane sur WhatsApp pour que nous puissions la recevoir et confirmer la livraison au <strong id="successPhone"></strong>.</p>
-    <a class="button button-dark" id="whatsappOrderLink" href="https://wa.me/22368006666" target="_blank" rel="noopener noreferrer">Envoyer à Saf’rane sur WhatsApp <span>↗</span></a>
-    <a class="text-link" href="tel:+22368006666">Appeler Saf’rane <span>→</span></a>
+    <p>Votre commande <strong id="successOrderId"></strong> est enregistrée. Envoyez-la à Saf’rane sur WhatsApp ou par email pour confirmer la livraison au <strong id="successPhone"></strong>.</p>
+    <div class="success-actions">
+      <a class="button button-dark" id="whatsappOrderLink" href="https://wa.me/22368006666" target="_blank" rel="noopener noreferrer">Envoyer la commande sur WhatsApp <span>↗</span></a>
+      <a class="text-link" id="emailOrderLink" href="mailto:safrane.cosmetic@gmail.com">Envoyer la commande par email <span>↗</span></a>
+      <a class="text-link" href="tel:+22368006666">Appeler Saf’rane <span>→</span></a>
+    </div>
   </dialog>
 </body>
 </html>

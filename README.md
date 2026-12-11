@@ -21,4 +21,16 @@ Les produits et les commandes sont stockés dans Supabase. Le panier et les comp
 Les clients peuvent toujours commander sans compte. Les prix et le stock sont revérifiés dans une fonction SQL transactionnelle au moment de la commande ; les règles RLS réservent la gestion des produits et commandes aux administrateurs.
 
 La liste complète des indicatifs et la validation des numéros utilisent `libphonenumber-js` chargé depuis jsDelivr ; une connexion Internet est nécessaire pour cette validation complète.
-Safrane2026!!
+
+## Publication sur internet
+
+Le site est statique : il n’a pas besoin d’étape de compilation. Pour le publier sur un hébergeur de sites statiques, utilise la racine du dépôt comme dossier de publication et laisse la commande de build vide.
+
+Avant la mise en ligne :
+
+- Exécute `supabase/admin-setup.sql` dans le SQL Editor de Supabase.
+- Dans **Authentication → URL Configuration**, définis l’URL publique du site comme **Site URL** et ajoute-la aux URL autorisées.
+- Garde la clé `publishable` dans `app.js` : elle est destinée au navigateur. N’utilise jamais une clé `secret` ou `service_role` côté client.
+- Le site charge Supabase, les polices et la validation des téléphones depuis Internet ; ces services doivent rester accessibles.
+
+Aucun fichier `.env` n’est requis pour ce déploiement statique. Le `.gitignore` évite qu’un éventuel fichier `.env` local soit ajouté au dépôt.
